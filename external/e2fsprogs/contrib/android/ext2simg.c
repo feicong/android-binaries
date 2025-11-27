@@ -38,6 +38,13 @@ struct {
 
 #ifdef SVB_MINGW
 #include "libnt.h"
+#else
+// Linux/Unix definitions
+#ifndef O_BINARY
+#define O_BINARY 0
+#endif
+#define stat_t struct stat
+#define lstat_t lstat
 #endif
 
 #define ext2fs_fatal(Retval, Format, ...) \

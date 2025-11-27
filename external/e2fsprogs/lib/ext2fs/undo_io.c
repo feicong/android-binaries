@@ -555,7 +555,11 @@ static errcode_t try_reopen_undo_file(int undo_fd,
 	errcode_t retval;
 
 	/* Zero size already? */
+#ifdef SVB_MINGW
+	retval = fstat(undo_fd, &statbuf);
+#else
 	retval = ext2fs_fstat(undo_fd, &statbuf);
+#endif
 	if (retval)
 		goto bad_file;
 	if (statbuf.st_size == 0)

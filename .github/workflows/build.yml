@@ -1,0 +1,152 @@
+name: Build Android Tools
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential \
+          clang \
+          lld \
+          libc++-dev \
+          libc++abi-dev \
+          make \
+          git
+
+    - name: Build Linux binaries
+      run: |
+        export CC=clang
+        export CXX="clang++ -fuse-ld=lld"
+        make -f Makefile.linux -j$(nproc)
+
+    - name: List built binaries
+      run: |
+        echo "Linux binaries:"
+        ls -lh out/
+        file out/* 2>/dev/null || true
+
+    - name: Package Linux binaries
+      run: |
+        mkdir -p release/linux
+        cp out/make_ext4fs release/linux/ 2>/dev/null || true
+        cp out/magiskboot release/linux/ 2>/dev/null || true
+        cp out/e2fsdroid release/linux/ 2>/dev/null || true
+        cp out/e2fstool release/linux/ 2>/dev/null || true
+        cp out/mke2fs release/linux/ 2>/dev/null || true
+        cp out/simg2img release/linux/ 2>/dev/null || true
+        cp out/img2simg release/linux/ 2>/dev/null || true
+        cp out/ext2simg release/linux/ 2>/dev/null || true
+        ls -lh release/linux/
+
+    - name: Upload Linux artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: android-tools-linux-${{ github.sha }}
+        path: release/linux/*
+        retention-days: 30
+
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+      with:
+        submodules: recursive
+
+    - name: Setup MSYS2
+      uses: msys2/setup-msys2@v2
+      with:
+        msystem: CLANG64
+        update: true
+        install: >-
+          mingw-w64-clang-x86_64-toolchain
+          mingw-w64-clang-x86_64-clang
+          mingw-w64-clang-x86_64-lld
+          mingw-w64-clang-x86_64-libc++
+          make
+          git
+
+    - name: Build Windows binaries
+      run: |
+        mingw32-make -j$(nproc)
+
+    - name: List built binaries
+      run: |
+        echo "Windows binaries:"
+        ls -lh out/
+        file out/*.exe 2>/dev/null || true
+
+    - name: Package Windows binaries
+      run: |
+        mkdir -p release/windows
+        cp out/make_ext4fs.exe release/windows/ 2>/dev/null || true
+        cp out/magiskboot.exe release/windows/ 2>/dev/null || true
+        cp out/e2fsdroid.exe release/windows/ 2>/dev/null || true
+        cp out/e2fstool.exe release/windows/ 2>/dev/null || true
+        cp out/mke2fs.exe release/windows/ 2>/dev/null || true
+        cp out/simg2img.exe release/windows/ 2>/dev/null || true
+        cp out/img2simg.exe release/windows/ 2>/dev/null || true
+        cp out/ext2simg.exe release/windows/ 2>/dev/null || true
+        cp out/mke2fs.conf release/windows/ 2>/dev/null || true
+        ls -lh release/windows/
+
+    - name: Upload Windows artifacts
+      uses: actions/upload-artifact@v5
+      with:
+        name: android-tools-windows-${{ github.sha }}
+        path: release/windows/*
+        retention-days: 30
+
+  create-release:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+    - name: Download Linux artifacts
+      uses: actions/download-artifact@v5
+      with:
+        pattern: android-tools-linux-*
+        path: release/linux
+        merge-multiple: true
+
+    - name: Download Windows artifacts
+      uses: actions/download-artifact@v5
+      with:
+        pattern: android-tools-windows-*
+        path: release/windows
+        merge-multiple: true
+
+    - name: Create release archives
+      run: |
+        cd release/linux && tar -czf ../android-tools-linux-x86_64.tar.gz * && cd ../..
+        cd release/windows && zip -r ../android-tools-windows-x86_64.zip * && cd ../..
+
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          release/*.tar.gz
+          release/*.zip
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

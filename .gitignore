@@ -1,2 +1,11 @@
 out
 build
+release
+*.o
+*.a
+*.exe
+*.dll
+*.pdb
+.DS_Store
+.vscode
+.idea

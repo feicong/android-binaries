@@ -733,7 +733,11 @@ static errcode_t unix_open_channel(const char *name, int fd,
 	 * and if it succeed, subsequent read from sparse area returns
 	 * zero.
 	 */
+#ifdef SVB_MINGW
+	if (fstat(data->dev, &st) == 0) {
+#else
 	if (ext2fs_fstat(data->dev, &st) == 0) {
+#endif
 		if (ext2fsP_is_disk_device(st.st_mode))
 			io->flags |= CHANNEL_FLAGS_BLOCK_DEVICE;
 		else
@@ -889,7 +893,11 @@ static errcode_t unix_open(const char *name, int flags,
 	if (flags & IO_FLAG_DIRECT_IO)
 		open_flags |= O_DIRECT;
 #endif
+#ifdef SVB_MINGW
+	fd = open(name, open_flags | O_BINARY, 0);
+#else
 	fd = ext2fs_open_file(name, open_flags, 0);
+#endif
 	if (fd < 0)
 		return errno;
 #if defined(F_NOCACHE) && !defined(IO_DIRECT)

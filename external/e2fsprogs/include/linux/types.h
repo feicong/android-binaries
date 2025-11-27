@@ -20,19 +20,18 @@ typedef __u32 dev_t;
 typedef __u32 uid_t;
 typedef __u32 gid_t;
 #else
-// Linux/Unix - use standard types
-#include <stdint.h>
-typedef uint8_t __u8;
-typedef int8_t __s8;
+// Linux/Unix - use types compatible with ext2_types.h
+typedef unsigned char __u8;
+typedef __signed__ char __s8;
 
-typedef int16_t __s16;
-typedef uint16_t __u16;
+typedef unsigned short __u16;
+typedef __signed__ short __s16;
 
-typedef int32_t __s32;
-typedef uint32_t __u32;
+typedef unsigned int __u32;
+typedef __signed__ int __s32;
 
-typedef int64_t __s64;
-typedef uint64_t __u64;
+typedef unsigned long long __u64;
+typedef __signed__ long long __s64;
 
 // On Linux, don't redefine system types
 // dev_t, uid_t, gid_t are already defined in system headers

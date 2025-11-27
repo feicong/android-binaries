@@ -734,7 +734,19 @@ static errcode_t unix_open_channel(const char *name, int fd,
 	 * zero.
 	 */
 #ifdef SVB_MINGW
-	if (fstat(data->dev, &st) == 0) {
+	struct stat st2;
+	if (fstat(data->dev, &st2) == 0) {
+		st.st_mode = st2.st_mode;
+		st.st_ino = st2.st_ino;
+		st.st_dev = st2.st_dev;
+		st.st_rdev = st2.st_rdev;
+		st.st_nlink = st2.st_nlink;
+		st.st_uid = st2.st_uid;
+		st.st_gid = st2.st_gid;
+		st.st_size = st2.st_size;
+		st.st_atime = st2.st_atime;
+		st.st_mtime = st2.st_mtime;
+		st.st_ctime = st2.st_ctime;
 #else
 	if (ext2fs_fstat(data->dev, &st) == 0) {
 #endif

@@ -103,7 +103,7 @@ $(SLIB)/libext2fs.dll: $(LIB)/libext2fs.a
 $(OBJ)/e2fsprogs/ext2fs/%.o: %.c
 	@$(MKDIR) -p `dirname $@`
 	@echo -e "  CC\t    `basename $@`"
-	@$(CC) $(CFLAGS) -I$(SPLIB)/include -I../../include -I.. -c $< -o $@
+	@$(CC) $(CFLAGS) -DNO_INLINE_FUNCS -I$(SPLIB)/include -I../../include -I.. -c $< -o $@
 
 $(LIB)/libext2fs.a: $(E2F_OBJS)
 	@$(MKDIR) -p `dirname $@`

@@ -62,8 +62,8 @@ override LIB := $(OBJ)/lib
 override SLIB := $(LIB)/shared
 override LIB_OUT := $(LIB)
 
-override STRIP := $(SH) $(TOPDIR)/scripts/strip.sh
-override MKDIR := $(SH) $(TOPDIR)/scripts/mkdir.sh
+override STRIP := $(SH) $(TOPDIR)/scripts/strip_linux.sh
+override MKDIR := $(SH) $(TOPDIR)/scripts/mkdir_linux.sh
 
 # Libraries
 ifeq ($(SVB_MINGW),1)

@@ -51,7 +51,7 @@ ENV LDFLAGS="-Wl,--gc-sections"
 # 创建输出目录
 RUN mkdir -p out
 
-RUN wget https://dl.google.com/android/repository/build-tools_r34-linux.zip -O build-tools.zip && \
+RUN wget https://dl.google.com/android/repository/build-tools_r36.1_linux.zip -O build-tools.zip && \
     unzip build-tools.zip -d out && chmod +x out/aapt2
     
 # 构建项目

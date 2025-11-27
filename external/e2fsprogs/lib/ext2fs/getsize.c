@@ -147,7 +147,11 @@ errcode_t ext2fs_get_device_size2(const char *file, int blocksize,
 	unsigned long long size64;
 	ext2_loff_t high, low;
 
+#ifdef _WIN32
+	fd = open(file, O_RDONLY | O_BINARY, 0);
+#else
 	fd = ext2fs_open_file(file, O_RDONLY, 0);
+#endif
 	if (fd < 0)
 		return errno;
 

@@ -78,21 +78,20 @@ jobs:
     - name: Setup MSYS2
       uses: msys2/setup-msys2@v2
       with:
-        msystem: MINGW64
+        msystem: CLANG64
         update: true
         install: >-
-          mingw-w64-x86_64-toolchain
-          mingw-w64-x86_64-gcc
-          mingw-w64-x86_64-clang
+          mingw-w64-clang-x86_64-toolchain
+          mingw-w64-clang-x86_64-clang
+          mingw-w64-clang-x86_64-lld
           make
           git
 
     - name: Build Windows binaries
       run: |
-        # Patch Makefile to use GCC and libstdc++ instead of Clang and libc++
-        sed -i 's/override CC := clang/override CC := gcc/' Makefile
-        sed -i 's/override CXX := clang++/override CXX := g++/' Makefile
-        sed -i 's/override CXXLIB := libc++/override CXXLIB := libstdc++/' Makefile
+        # Use Clang but with specific workaround for libc++ issue
+        # Add -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS to work around streambuf issues
+        export CXXFLAGS="-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS"
         mingw32-make -j$(nproc)
 
     - name: List built binaries

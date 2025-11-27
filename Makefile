@@ -86,7 +86,7 @@ override EXT4UTILS := extras/ext4_utils
 
 override E2FSPROGS_BINS = external/e2fsprogs/contrib/android
 
-override GNUMAKEFLAGS += --output-sync=line --no-print-directory
+override GNUMAKEFLAGS += --no-print-directory
 override MAKEFLAGS := -$(MAKEFLAGS) $(GNUMAKEFLAGS) --warn-undefined-variables
 
 BUILD_SHARED := \

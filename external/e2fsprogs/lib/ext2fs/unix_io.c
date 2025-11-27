@@ -634,7 +634,7 @@ static errcode_t flush_cached_blocks(io_channel channel,
 #endif
 
 #ifndef SVB_MINGW
-static inline int ext2fs_open_file(const char *pathname, int flags, mode_t mode)
+inline int ext2fs_open_file(const char *pathname, int flags, mode_t mode)
 {
 	if (mode)
 #if defined(HAVE_OPEN64) && !defined(__OSX_AVAILABLE_BUT_DEPRECATED)
@@ -648,7 +648,7 @@ static inline int ext2fs_open_file(const char *pathname, int flags, mode_t mode)
 #endif
 }
 
-static inline int ext2fs_stat(const char *path, ext2fs_struct_stat *buf)
+inline int ext2fs_stat(const char *path, ext2fs_struct_stat *buf)
 {
 #if defined(HAVE_FSTAT64) && !defined(__OSX_AVAILABLE_BUT_DEPRECATED)
 	return stat64(path, buf);
@@ -657,7 +657,7 @@ static inline int ext2fs_stat(const char *path, ext2fs_struct_stat *buf)
 #endif
 }
 
-static inline int ext2fs_fstat(int fd, ext2fs_struct_stat *buf)
+inline int ext2fs_fstat(int fd, ext2fs_struct_stat *buf)
 {
 #if defined(HAVE_FSTAT64) && !defined(__OSX_AVAILABLE_BUT_DEPRECATED)
 	return fstat64(fd, buf);

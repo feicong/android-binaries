@@ -27,6 +27,7 @@ RUN apt-get update && apt-get install -y \
     libz-dev \
     libbz2-dev \
     e2fsprogs \
+    zipalign \
     && rm -rf /var/lib/apt/lists/*
 
 # 安装 CMake
@@ -50,6 +51,9 @@ ENV LDFLAGS="-Wl,--gc-sections"
 # 创建输出目录
 RUN mkdir -p out
 
+RUN wget https://dl.google.com/android/repository/build-tools_r34-linux.zip -O build-tools.zip && \
+    unzip build-tools.zip -d out && chmod +x out/aapt2
+    
 # 构建项目
 RUN export CC=clang && \
     export CXX="clang++ -fuse-ld=lld" && \

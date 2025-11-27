@@ -109,7 +109,6 @@ BUILD_SHARED := \
 	$(SLIB)/svbz.dll
 BUILD_FILES := \
 	$(SRP)/make_ext4fs$(BIN_EXT) \
-	$(SRP)/magiskboot$(BIN_EXT) \
 	$(SRP)/e2fsdroid$(BIN_EXT) \
 	$(SRP)/e2fstool$(BIN_EXT) \
 	$(SRP)/mke2fs$(BIN_EXT) \
@@ -157,7 +156,7 @@ res: $(BIN_RES) $(DLL_RES)
 svbnt: init_out print_info res
 	@$(MAKE) $(MAKEFLAGS) -C $(NTLIB)
 
-cyg: svbselinux svbboot
+cyg: svbselinux
 	@$(MAKE) $(MAKEFLAGS) -C $(BASESLIB) all
 	@$(MAKE) $(MAKEFLAGS) -C $(SPARSELIB) all
 	@$(MAKE) $(MAKEFLAGS) -C $(CUTILSLIB) all
@@ -185,9 +184,6 @@ e2fsdroid:
 
 e2fstool:
 	@$(MAKE) $(MAKEFLAGS) -C $(E2FSPROGS_BINS) $(OUT)/e2fstool$(BIN_EXT)
-
-svbboot:
-	@$(MAKE) $(MAKEFLAGS) -C $(MAGISKBOOT) magiskboot
 
 clean:
 	@echo -e "  RM\t    obj"

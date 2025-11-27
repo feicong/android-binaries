@@ -47,7 +47,6 @@ jobs:
       run: |
         mkdir -p release/linux
         cp out/make_ext4fs release/linux/ 2>/dev/null || true
-        cp out/magiskboot release/linux/ 2>/dev/null || true
         cp out/e2fsdroid release/linux/ 2>/dev/null || true
         cp out/e2fstool release/linux/ 2>/dev/null || true
         cp out/mke2fs release/linux/ 2>/dev/null || true
@@ -104,7 +103,6 @@ jobs:
       run: |
         mkdir -p release/windows
         cp out/make_ext4fs.exe release/windows/ 2>/dev/null || true
-        cp out/magiskboot.exe release/windows/ 2>/dev/null || true
         cp out/e2fsdroid.exe release/windows/ 2>/dev/null || true
         cp out/e2fstool.exe release/windows/ 2>/dev/null || true
         cp out/mke2fs.exe release/windows/ 2>/dev/null || true

@@ -341,7 +341,8 @@ errcode_t android_configure_fs(ext2_filsys fs, char *src_dir, char *target_out,
 	struct selabel_handle *sehnd = NULL;
 
 	/* Retrieve file contexts */
-#ifdef SVB_WIN32
+#ifndef __ANDROID__
+	/* On Windows and Linux, use selabel_open instead of Android-specific function */
 	if (nopt > 0) {
 		sehnd = selabel_open(SELABEL_CTX_FILE, seopts, nopt);
 		if (!sehnd) {

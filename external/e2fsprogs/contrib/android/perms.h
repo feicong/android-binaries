@@ -49,9 +49,7 @@ static inline errcode_t android_configure_fs(ext2_filsys fs,
 #else
 #  include <selinux/selinux.h>
 #  include <selinux/label.h>
-# if defined(__ANDROID__)
-#   include <selinux/android.h>
-# endif
+#  include <selinux/android.h>
 #  include <private/android_filesystem_config.h>
 #  include <private/canned_fs_config.h>
 #  include <private/fs_config.h>

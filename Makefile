@@ -76,6 +76,7 @@ endif
 override MAGISKBOOT := boot
 
 override NTLIB := libnt
+override ZLIB := external/zlib
 override SELINUXLIB := external/libselinux
 override SPARSELIB := core/libsparse
 override BASESLIB := core/libbase
@@ -156,7 +157,7 @@ res: $(BIN_RES) $(DLL_RES)
 svbnt: init_out print_info res
 	@$(MAKE) $(MAKEFLAGS) -C $(NTLIB)
 
-cyg: svbselinux
+cyg: svbselinux svbz
 	@$(MAKE) $(MAKEFLAGS) -C $(BASESLIB) all
 	@$(MAKE) $(MAKEFLAGS) -C $(SPARSELIB) all
 	@$(MAKE) $(MAKEFLAGS) -C $(CUTILSLIB) all
@@ -178,6 +179,9 @@ svbbase:
 	
 svbselinux:
 	@$(MAKE) $(MAKEFLAGS) -C $(SELINUXLIB)
+
+svbz:
+	@$(MAKE) $(MAKEFLAGS) -C $(ZLIB)
 
 e2fsdroid:
 	@$(MAKE) $(MAKEFLAGS) -C $(E2FSPROGS_BINS) $(OUT)/e2fsdroid$(BIN_EXT)

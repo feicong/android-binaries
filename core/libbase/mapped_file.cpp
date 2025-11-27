@@ -20,6 +20,10 @@
 
 #include <errno.h>
 
+#if !defined(_WIN32)
+#include <unistd.h>
+#endif
+
 namespace android {
 namespace base {
 

@@ -34,6 +34,10 @@ using os_handle = HANDLE;
 #include <sys/mman.h>
 using os_handle = int;
 #endif
+#else
+// Linux/Unix platforms
+#include <sys/mman.h>
+using os_handle = int;
 #endif
 
 namespace android {

@@ -53,7 +53,7 @@ errcode_t ext2fs_get_device_sectsize(const char *file, int *sectsize)
 {
 	int	fd;
 
-#ifdef _WIN32
+#ifdef SVB_MINGW
 	fd = open(file, O_RDONLY | O_BINARY, 0);
 #else
 	fd = ext2fs_open_file(file, O_RDONLY, 0);
@@ -116,7 +116,7 @@ errcode_t ext2fs_get_device_phys_sectsize(const char *file, int *sectsize)
 {
 	int	fd;
 
-#ifdef _WIN32
+#ifdef SVB_MINGW
 	fd = open(file, O_RDONLY | O_BINARY, 0);
 #else
 	fd = ext2fs_open_file(file, O_RDONLY, 0);

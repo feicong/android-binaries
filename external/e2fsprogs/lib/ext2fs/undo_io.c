@@ -738,7 +738,7 @@ static errcode_t undo_open(const char *name, int flags, io_channel *channel)
 		data->tdb_file = strdup(tdb_file);
 		if (data->tdb_file == NULL)
 			goto cleanup;
-#ifdef _WIN32
+#ifdef SVB_MINGW
 		undo_fd = open(data->tdb_file, O_RDWR | O_CREAT | O_BINARY,
 					   0600);
 #else

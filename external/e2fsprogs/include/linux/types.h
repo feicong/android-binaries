@@ -1,3 +1,5 @@
+#ifndef _LINUX_TYPES_H
+#define _LINUX_TYPES_H
 
 #if defined(_WIN32) || defined(__MINGW32__)
 // Windows/MinGW specific types
@@ -36,3 +38,4 @@ typedef uint64_t __u64;
 // dev_t, uid_t, gid_t are already defined in system headers
 #endif
 
+#endif /* _LINUX_TYPES_H */

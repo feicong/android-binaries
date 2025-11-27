@@ -113,6 +113,7 @@ BUILD_FILES := \
 	$(SRP)/e2fsdroid$(BIN_EXT) \
 	$(SRP)/e2fstool$(BIN_EXT) \
 	$(SRP)/mke2fs$(BIN_EXT) \
+	$(SRP)/apexer$(BIN_EXT) \
 	$(OUT)/mke2fs.conf
 BUILD_EXTRA := \
 	$(SRP)/simg2img$(BIN_EXT) \
@@ -163,6 +164,7 @@ cyg: svbselinux svbz
 	@$(MAKE) $(MAKEFLAGS) -C $(CUTILSLIB) all
 	@$(MAKE) $(MAKEFLAGS) -C $(EXT4UTILS) all
 	@$(MAKE) $(MAKEFLAGS) -C $(E2FSPROGS) all
+	@$(MAKE) $(MAKEFLAGS) apexer
 
 $(OBJ)/%.res: %.rc
 	@echo -e "  WINDRES   `basename $@`"
@@ -188,6 +190,11 @@ e2fsdroid:
 
 e2fstool:
 	@$(MAKE) $(MAKEFLAGS) -C $(E2FSPROGS_BINS) $(OUT)/e2fstool$(BIN_EXT)
+
+apexer: init_out
+	@echo -e "  CC\t    apexer.c"
+	@$(CC) $(CFLAGS) -o $(OUT)/apexer$(BIN_EXT) apexer.c
+	@$(STRIP) $(OUT)/apexer$(BIN_EXT)
 
 clean:
 	@echo -e "  RM\t    obj"

@@ -24,6 +24,7 @@ jobs:
           build-essential \
           clang \
           lld \
+          llvm \
           libc++-dev \
           libc++abi-dev \
           make \
@@ -33,6 +34,7 @@ jobs:
       run: |
         export CC=clang
         export CXX="clang++ -fuse-ld=lld"
+        export AR=llvm-ar
         make -f Makefile.linux -j$(nproc)
 
     - name: List built binaries
@@ -76,18 +78,21 @@ jobs:
     - name: Setup MSYS2
       uses: msys2/setup-msys2@v2
       with:
-        msystem: CLANG64
+        msystem: MINGW64
         update: true
         install: >-
-          mingw-w64-clang-x86_64-toolchain
-          mingw-w64-clang-x86_64-clang
-          mingw-w64-clang-x86_64-lld
-          mingw-w64-clang-x86_64-libc++
+          mingw-w64-x86_64-toolchain
+          mingw-w64-x86_64-gcc
+          mingw-w64-x86_64-clang
           make
           git
 
     - name: Build Windows binaries
       run: |
+        # Patch Makefile to use GCC and libstdc++ instead of Clang and libc++
+        sed -i 's/override CC := clang/override CC := gcc/' Makefile
+        sed -i 's/override CXX := clang++/override CXX := g++/' Makefile
+        sed -i 's/override CXXLIB := libc++/override CXXLIB := libstdc++/' Makefile
         mingw32-make -j$(nproc)
 
     - name: List built binaries

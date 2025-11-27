@@ -29,6 +29,9 @@
 #include <dirent.h>
 #include <libgen.h>
 #include <errno.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <signal.h>
 
 #define MAX_PATH 4096
 #define MIN_SIZE_MB 10

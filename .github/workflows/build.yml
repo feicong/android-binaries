@@ -13,7 +13,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v5
+      uses: actions/checkout@v6
       with:
         submodules: recursive
 
@@ -56,7 +56,7 @@ jobs:
         ls -lh release/linux/
 
     - name: Upload Linux artifacts
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v6
       with:
         name: android-tools-linux-${{ github.sha }}
         path: release/linux/*
@@ -70,7 +70,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v5
+      uses: actions/checkout@v6
       with:
         submodules: recursive
 
@@ -114,7 +114,7 @@ jobs:
         ls -lh release/windows/
 
     - name: Upload Windows artifacts
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v6
       with:
         name: android-tools-windows-${{ github.sha }}
         path: release/windows/*
